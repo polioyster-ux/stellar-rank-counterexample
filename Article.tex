@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{linkcolor=black,pdfauthor={Nataliya Polikarpova},
+  pdftitle={A counterexample to the additivity of stellar rank for mixed bosonic states}}
+\setlength{\emergencystretch}{3em}
+\title{A counterexample to the additivity of stellar rank for mixed bosonic states}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chabaud and Mehraban asked whether the stellar rank of two mixed bosonic states is additive under tensor products. We construct a full-support one-mode state whose stellar rank and that of its tensor square are both one. The construction allows continuous pure-state ensembles. A radial integration by parts converts a signed coherent-state representation into a positive ensemble of product states in which at most one mode contains a displaced single photon. To rule out rank zero, we use the photon-number tail to exclude squeezing and a factorial-moment inequality to exclude mixtures of coherent states.
+\end{abstract}
+
+\section{The question and the counterexample}
+
+For a pure state of $m$ modes with Fock coefficients $\psi_{\mathbf n}$, the Bargmann function is
+\[
+ G_\psi(z)=\sum_{\mathbf n\in\mathbb N_0^m}
+ \frac{\psi_{\mathbf n}}{\sqrt{\mathbf n!}}z^{\mathbf n},
+ \qquad z\in\mathbb C^m.
+\]
+The stellar rank $r^\star(\psi)$ is the total degree of the polynomial $P$ in a representation
+\[
+ G_\psi(z)=P(z)\exp\bigl(\tfrac12 z^T A z+b^Tz+c\bigr),
+ \qquad A=A^T,\quad \|A\|_{\rm op}<1.
+\]
+It is infinite if no such representation exists. Pure states of rank zero are precisely the pure Gaussian states. For a density operator $\omega$, we take $r^\star(\omega)$ to be the least $r$ for which $\omega$ admits a probability ensemble of pure states of rank at most $r$, or infinity if no finite $r$ suffices. We allow continuous ensembles as in the Physics Commons formulation \cite{Problem}.
+
+Multiplication of Bargmann functions in disjoint variables gives additivity for pure states. Taking the product of two ensembles gives the upper bound
+\[
+ r^\star(\rho\otimes\sigma)\le r^\star(\rho)+r^\star(\sigma).
+\]
+Chabaud and Mehraban \cite[Sec.~4.1, Eqs.~(93)--(95)]{CM} asked whether equality holds for all mixed states. The smallest possible pair of positive ranks already gives a counterexample.
+
+\medskip
+\noindent\textbf{Theorem.}
+Let $\mathbb D=\{\alpha\in\mathbb C:|\alpha|\le1\}$, let $d\mu(\alpha)=d^2\alpha/\pi$ on $\mathbb D$, and write $C_\alpha=|\alpha\rangle\langle\alpha|$ for the coherent-state projector. The operator
+\begin{equation}\label{state}
+ \rho=\frac{1}{49}\int_{\mathbb D}(100|\alpha|^2-1)C_\alpha\,d\mu(\alpha)
+\end{equation}
+is a one-mode density operator with full support and satisfies
+\[
+ r^\star(\rho)=r^\star(\rho^{\otimes 2})=1.
+\]
+
+The coefficient in \eqref{state} is negative near the origin. We first use this signed formula to find two different positive ensembles, one for each operator. We then show why neither operator admits an ensemble consisting entirely of pure Gaussian states.
+
+\section{An identity for displaced single photons}
+
+Write $D(\alpha)$ for the displacement operator and put
+\[
+ B_\alpha=D(\alpha)|1\rangle\langle1|D(\alpha)^\dagger .
+\]
+Up to nonzero constants, the Bargmann functions of the vectors defining $C_\alpha$ and $B_\alpha$ are $e^{\alpha z}$ and $(z-\bar\alpha)e^{\alpha z}$, respectively. Their stellar ranks are therefore zero and one.
+
+Let $t=|\alpha|^2$. Radial integration against $d\mu$ reduces to integration against $dt$ on $[0,1]$. Define
+\[
+ g(t)=(1-t)^3,\qquad h(t)=g(t)+(tg'(t))'=-2+9t-6t^2-t^3.
+\]
+We claim that
+\begin{equation}\label{identity}
+ \int_{\mathbb D}g(t) B_\alpha\,d\mu(\alpha)
+ =\int_{\mathbb D}h(t) C_\alpha\,d\mu(\alpha).
+\end{equation}
+To see this, expand
+\[
+ C_\zeta=e^{-|\zeta|^2}\sum_{p,q\ge0}
+       \frac{\zeta^p\bar\zeta^q}{\sqrt{p!\,q!}}|p\rangle\langle q|.
+\]
+The coefficient of $\zeta\bar\zeta$ is $|1\rangle\langle1|-|0\rangle\langle0|$. Since
+$C_{\alpha+\zeta}=D(\alpha)C_\zeta D(\alpha)^\dagger$, translation gives
+\[
+ \partial_\alpha\partial_{\bar\alpha} C_\alpha=B_\alpha-C_\alpha .
+\]
+The operator on the left is one quarter of the planar Laplacian. Green's identity moves it onto $g(|\alpha|^2)$ without a boundary term because $g(1)=g'(1)=0$. Its action on the radial weight is $(tg'(t))'$, proving \eqref{identity}. This calculation applies to every Fock matrix element. The operator integrals converge in trace norm because the weights are bounded on a compact disk and each projector has trace norm one.
+
+\section{Positive ensembles for one and two copies}
+
+Put $F(t)=100t-1$ and $k(t)=1+t$. Since $\int_0^1 F(t)\,dt=49$, the trace of \eqref{state} is one. Applying \eqref{identity} gives
+\begin{equation}\label{one}
+ 49\rho=\int_{\mathbb D}
+ \bigl[(F(t)-h(t))C_\alpha+g(t)B_\alpha\bigr]\,d\mu(\alpha).
+\end{equation}
+For two copies we use \eqref{identity} in one variable at a time. With $u=|\beta|^2$, put
+\[
+ R(t,u)=F(t)F(u)-100\bigl[h(t)k(u)+k(t)h(u)\bigr].
+\]
+The resulting expansion is
+\begin{equation}\label{two}
+\begin{aligned}
+49^2\rho^{\otimes2}=\iint_{\mathbb D^2}\bigl[
+ &R(t,u)\,C_\alpha\otimes C_\beta\\
+ &+100g(t)k(u)\,B_\alpha\otimes C_\beta\\
+ &+100k(t)g(u)\,C_\alpha\otimes B_\beta
+ \bigr]\,d\mu(\alpha)\,d\mu(\beta).
+\end{aligned}
+\end{equation}
+In contrast to the product of two copies of \eqref{one}, this expansion has no term $B_\alpha\otimes B_\beta$. The point is to verify that the remaining coherent weight $R$ is nonnegative everywhere.
+
+For $0\le i\le3$ use the cubic Bernstein polynomials
+\[
+ b_i(t)=\binom{3}{i}t^i(1-t)^{3-i}.
+\]
+They are nonnegative on $[0,1]$ and sum to one. In increasing order of $i$, the coefficient vectors of $3F$, $3h$ and $3k$ in this basis are
+\[
+ f=(-3,97,197,297),\qquad v=(-6,3,6,0),\qquad w=(3,4,5,6).
+\]
+In particular $f-v=(3,94,191,297)$, so $F-h\ge1$. The coefficients of $9R$ in the basis $b_i(t)b_j(u)$ are
+\[
+ \bigl[f_i f_j-100(v_iw_j+w_iv_j)\bigr]_{i,j=0}^3=
+ \begin{pmatrix}
+ 3609&1209&609&2709\\
+ 1209&7009&15209&27009\\
+ 609&15209&32809&54909\\
+ 2709&27009&54909&88209
+ \end{pmatrix}.
+\]
+Thus $R\ge609/9$ on the whole square. Since $g$ and $k$ are nonnegative, both \eqref{one} and \eqref{two} give positive ensembles. Taking traces verifies normalization after division by $49$ and $49^2$, respectively.
+
+For every nonzero vector $\phi$, the coherent term in \eqref{one} gives
+\[
+ 49\langle\phi|\rho|\phi\rangle
+ \ge \int_{\mathbb D}|\langle\alpha|\phi\rangle|^2\,d\mu(\alpha)>0.
+\]
+Indeed, vanishing of the integral would force the entire function $G_\phi$ to vanish on the disk and hence identically. Thus $\rho$ has full support. Every vector in the two ensembles has stellar rank at most one, proving both upper bounds.
+
+\section{Excluding Gaussian ensembles}
+
+A signed coherent-state representation alone does not exclude a positive decomposition involving squeezed states. We first show that the photon-number distribution of \eqref{state} rules out all such components.
+
+\subsection{Exponential moments exclude squeezing}
+
+Let $N$ be the one-mode photon-number operator. For every real $s>1$, the Poisson law of a coherent state gives
+\begin{equation}\label{tail}
+ \operatorname{Tr}(\rho s^N)=\frac{1}{49}\int_0^1 F(t)e^{(s-1)t}\,dt<\infty .
+\end{equation}
+The number-basis series is absolutely integrable even with $|F|$ in place of $F$. For two copies the corresponding moment of the total photon number is the square of \eqref{tail}.
+
+Suppose that one of the two operators admits an ensemble of pure Gaussian states. Write $N_{\rm tot}$ for the total photon number on the relevant space. Monotone convergence applied to finite partial sums in the number basis shows that the expectation of $s^{N_{\rm tot}}$ is finite in almost every component for each integer $s\ge2$. Taking a countable intersection gives one set of full measure on which this holds for all these integers.
+
+For a Gaussian vector with Bargmann function $G(z)=\exp(\tfrac12 z^T A z+b^Tz+c)$, the monomial expansion gives
+\[
+ \langle s^{N_{\rm tot}}\rangle
+ =\int_{\mathbb C^m}|G(\sqrt{s}\,z)|^2 e^{-\|z\|^2}
+       \frac{d^{2m}z}{\pi^m}.
+\]
+If $A\ne0$, symmetry implies that $v^TAv\ne0$ for some unit vector $v$. Adjust its phase so that $\operatorname{Re}(v^TAv)>0$. For a sufficiently large integer $s$ the quadratic part of the exponent,
+\[
+ -\|z\|^2+s\operatorname{Re}(z^TAz),
+\]
+is strictly positive at $v$. On a cone of directions around $v$ it is bounded below by a positive multiple of $\|z\|^2$. The linear and constant terms cannot prevent divergence there. Consequently $A=0$ almost surely.
+
+The remaining vectors are coherent states. In two modes they factor into products of coherent states, so taking the first marginal would again give a coherent-state ensemble for $\rho$.
+
+\subsection{A factorial-moment witness}
+
+Define $(N)_0=1$, $(N)_j=N(N-1)\cdots(N-j+1)$ for $j\ge1$, and
+\[
+ W=\sum_{j=0}^{100}(-1)^j\binom{100}{j}(N)_j .
+\]
+For a coherent state of arbitrary intensity $t\ge0$, the factorial moments are $t^j$. The expectation of $W$ is therefore $(1-t)^{100}\ge0$. Every term has finite expectation in $\rho$ by \eqref{tail}, so any coherent-state ensemble for $\rho$ would give $\operatorname{Tr}(\rho W)\ge0$.
+
+On the other hand, evaluating the same moments directly in \eqref{state} gives
+\[
+ \operatorname{Tr}(\rho W)
+ =\frac{1}{49}\int_0^1(100t-1)(1-t)^{100}\,dt
+ =\frac{100-102}{49\cdot101\cdot102}<0.
+\]
+This contradiction excludes rank zero for both operators. Together with \eqref{one} and \eqref{two}, it proves the theorem. \hfill$\square$
+
+\section{Scope and verification}
+
+The two-copy ensemble uses only product vectors. Correlating the choices of the two factors makes it possible to place the displaced single photon in either mode while avoiding simultaneous excitations of this type. The construction uses continuous ensembles throughout. The question with ensembles restricted to countably many vectors is outside the scope of this argument.
+
+The accompanying script \texttt{check.js} verifies the Bernstein coefficients, both trace identities and the witness expectation by integer arithmetic. The proof above is independent of the script.
+
+\medskip
+\noindent\textbf{Disclosure.} OpenAI Codex (GPT-6) developed the counterexample and proof, performed the algebraic checks and drafted this manuscript for human review. The checks do not constitute a formal verification of the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{CM} U. Chabaud and S. Mehraban.
+Holomorphic representation of quantum computations.
+\emph{Quantum} \textbf{6}, 831 (2022).
+\href{https://doi.org/10.22331/q-2022-10-06-831}{doi:10.22331/q-2022-10-06-831}.
+\bibitem{Problem} Q. Qian.
+Is the mixed-state bosonic stellar rank strictly additive under tensor products?
+Physics Commons, proposal 3898 (2026).
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3898}{Source}.
+\end{thebibliography}
+\end{document}
+

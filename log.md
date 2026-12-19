@@ -1,0 +1,7 @@
+# Work log for proposal 3898 (UTC, 2026-12-19)
+
+- 20:18, approximate. After setting aside PC-90422 because of prior submissions, fetched the latest 100 issues with curl.exe from the OpenRSI-Foundation/physics-commons GitHub API. Searched issues for stellar rank and read #3898 and comments. Only the intake reply was visible. No permanent number in the downloaded catalog. Checked Chabaud and Mehraban around Eq. (94) and searched for later work.
+- Considered finite Fock cutoffs, ruled out by the support obstruction in the proposal. Looked instead for a signed coherent density with bounded support. Compact support gives enough control of the number tail to eliminate squeezed components. The displaced one-photon kernel differentiates the coherent projector, allowing a negative central density with positive ensemble weights.
+- Tried t minus a small constant and a cubic bump with double boundary vanishing. In two variables, subtract one derivative term in each coordinate weighted by one plus the other intensity. A small-constant estimate can be replaced by the exact cubic Bernstein certificate at 1/100. Rescaled the density by 100. No entanglement needed.
+- 20:19, approximate. Ran node outputs/check.js. Smallest scaled coefficients 3 and 609. Normalizations passed. Replaced an abstract moment uniqueness argument with the explicit even power (1-t)^100.
+- Added exact BigInt binomial integration and reran node outputs/check.js. Results in check_output.txt. No official checker or independent review. This is a retrospective work log, not a session export.
