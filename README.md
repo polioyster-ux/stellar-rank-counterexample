@@ -10,6 +10,8 @@ Draft for review addressing [Physics Commons proposal #3898](https://github.com/
 
 ## Result
 
+[Hahn et al., *Quantum* **10**, 2095 (2026), §3.2, Eq. (19)](https://doi.org/10.22331/q-2026-05-05-2095) give two bounds on the stellar rank of a tensor product. Additivity would mean that the upper bound is always attained.
+
 For exact mixed stellar rank with continuous pure-state ensembles, the paper constructs a full-support one-mode state satisfying
 
 $$r^\star(\rho)=r^\star(\rho^{\otimes 2})=1.$$
